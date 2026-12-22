@@ -1,6 +1,8 @@
 # Консоль Aspia для Android
 
-Нативный Android-порт консоли **Aspia 2.7.0** для удалённого управления рабочим столом. Написан на Kotlin с Jetpack Compose, без WebView и без сторонних SDK.
+Нативный Android-порт (форк) консоли **[Aspia](https://github.com/dchapyshev/aspia) 2.7.0** для удалённого управления рабочим столом. Написан на Kotlin с Jetpack Compose, без WebView и без сторонних SDK.
+
+> **Благодарность:** огромное спасибо **Дмитрию Чапышеву** ([Dmitry Chapyshev](https://github.com/dchapyshev)) — автору оригинальной программы [Aspia](https://github.com/dchapyshev/aspia) — за созданный проект, протокол и серверную часть. Этот Android-порт не существовал бы без его работы.
 
 <p align="center">
   <img src="docs/icon.png" width="160" alt="Иконка приложения">
@@ -140,6 +142,10 @@ app/src/main/java/ru/aspia/console/
 - Некоторые сборки Android 16 (эмулятор) разрывают TCP-соединения приложения при уходе в фон; на телефонах сессия сохраняется.
 - Сессия запрашивается в режиме управления (`DESKTOP_MANAGE`), без просмотра «только чтение».
 
+## Благодарности
+
+- **Дмитрий Чапышев ([Dmitry Chapyshev](https://github.com/dchapyshev))** — автор оригинальной программы [Aspia](https://github.com/dchapyshev/aspia), её протокола и серверной части. Спасибо за отличный проект и открытый исходный код.
+
 ## Лицензия
 
-Проект распространяется под лицензией **GNU GPL v3** — см. [LICENSE.md](LICENSE.md). Это неофициальный порт консоли [Aspia](https://github.com/dchapyshev/aspia) (Copyright © Dmitry Chapyshev), не связанный с авторами оригинального проекта. Исходный код Aspia 2.7.0 распространяется под GPLv3.
+Проект распространяется под лицензией **GNU GPL v3** — см. [LICENSE.md](LICENSE.md). Это неофициальный порт (форк) консоли [Aspia](https://github.com/dchapyshev/aspia) (Copyright © Dmitry Chapyshev), не связанный с авторами оригинального проекта. Исходный код Aspia 2.7.0 распространяется под GPLv3.
