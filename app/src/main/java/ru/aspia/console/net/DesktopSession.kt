@@ -16,7 +16,6 @@ import ru.aspia.console.proto.HostToClient
 import ru.aspia.console.proto.KeyEvent
 import ru.aspia.console.proto.KeyFlags
 import ru.aspia.console.proto.MouseEvent
-import ru.aspia.console.proto.PreferredSize
 import ru.aspia.console.proto.ScreenList
 import ru.aspia.console.proto.ScreenType
 import ru.aspia.console.proto.TextEvent
@@ -32,8 +31,7 @@ class DesktopSession(
     private val channel: AspiaChannel,
     private val config: DesktopConfig,
     private val listener: Listener,
-    private val scope: CoroutineScope,
-    private val preferredWidth: Int = MAX_VIDEO_WIDTH
+    private val scope: CoroutineScope
 ) {
     interface Listener {
         fun onSessionReady()
@@ -101,13 +99,6 @@ class DesktopSession(
         if (packet.errorCode != VideoErrorCode.OK) {
             listener.onVideoError(packet.errorCode)
             return
-        }
-        val format = packet.format
-        if (format != null && format.videoRect.width > preferredWidth) {
-            val newWidth = preferredWidth
-            val newHeight = (format.videoRect.height.toLong() * newWidth / format.videoRect.width)
-                .toInt().coerceAtLeast(1)
-            sendExtension("preferred_size", PreferredSize(newWidth, newHeight).encode())
         }
         val frame = videoDecoder.decode(packet) ?: return
         listener.onFrame(frame)
@@ -190,7 +181,6 @@ class DesktopSession(
     companion object {
         const val MIME_TEXT = "text/plain; charset=UTF-8"
         const val MIME_TEXT_ZSTD = "text/plain; charset=UTF-8; compression=ZSTD"
-        const val MAX_VIDEO_WIDTH = 1280
         const val DEFAULT_KEY_FLAGS = KeyFlags.NUMLOCK
     }
 }

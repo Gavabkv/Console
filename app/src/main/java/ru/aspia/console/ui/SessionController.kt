@@ -239,8 +239,7 @@ class SessionController(
                             closeInternal()
                         }
                     },
-                    scope = scope,
-                    preferredWidth = preferredWidth()
+                    scope = scope
                 )
                 session = desktop
                 desktop.start()
@@ -377,11 +376,6 @@ class SessionController(
     }
 
     fun rttMs(): Long = view?.lastRttMs() ?: -1L
-
-    private fun preferredWidth(): Int {
-        val w = context.resources.displayMetrics.widthPixels
-        return w.coerceIn(720, 1280)
-    }
 
     override fun sendText(text: String) {
         session?.sendText(text)
