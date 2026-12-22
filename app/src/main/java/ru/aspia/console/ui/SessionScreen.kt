@@ -254,13 +254,14 @@ fun SessionScreen(
 
 @Composable
 private fun FreshnessChip(ageMs: Long, rttMs: Long) {
+    val pictureAgeMs = if (ageMs < 0) -1L else ageMs + if (rttMs >= 0) rttMs else 0L
     val color = when {
-        ageMs < 0 -> Color(0xFF9FB0C3)
-        ageMs < 500 -> Color(0xFF4CAF50)
-        ageMs < 1500 -> Color(0xFFFFC107)
+        pictureAgeMs < 0 -> Color(0xFF9FB0C3)
+        pictureAgeMs < 500 -> Color(0xFF4CAF50)
+        pictureAgeMs < 1500 -> Color(0xFFFFC107)
         else -> Color(0xFFF44336)
     }
-    val ageText = if (ageMs < 0) "…" else String.format(Locale.ROOT, "%.1f с", ageMs / 1000.0)
+    val ageText = if (pictureAgeMs < 0) "…" else String.format(Locale.ROOT, "%.1f с", pictureAgeMs / 1000.0)
     val text = if (rttMs >= 0) "$ageText · $rttMs мс" else ageText
     Row(
         modifier = Modifier
