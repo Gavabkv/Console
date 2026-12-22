@@ -62,7 +62,7 @@ class MainActivity : ComponentActivity() {
                             onOpenFile = { openBookLauncher.launch(arrayOf("*/*")) },
                             onDismissError = { viewModel.clearError() },
                             onConnect = { computer ->
-                                viewModel.connect(computer, book?.router, book?.displayName ?: "")
+                                viewModel.connect(computer, book?.router)
                             }
                         )
                     }

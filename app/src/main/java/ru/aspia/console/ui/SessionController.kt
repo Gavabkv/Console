@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.provider.Settings
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -38,7 +39,6 @@ class SessionController(
     private val context: Context,
     private val computer: ResolvedComputer,
     private val router: RouterConfig?,
-    private val displayName: String,
     private val onState: (SessionUiState) -> Unit
 ) : InputSink {
 
@@ -142,7 +142,7 @@ class SessionController(
                     val connector = RouterConnector(
                         router = r,
                         hostId = hostId,
-                        displayName = displayName,
+                        displayName = deviceDisplayName(),
                         osName = osName(),
                         computerName = computerName(),
                         arch = arch()
@@ -171,7 +171,7 @@ class SessionController(
                     username = computer.username,
                     password = computer.password,
                     sessionType = SessionType.DESKTOP_MANAGE,
-                    displayName = displayName,
+                    displayName = deviceDisplayName(),
                     osName = osName(),
                     computerName = computerName(),
                     arch = arch()
@@ -384,6 +384,15 @@ class SessionController(
     private fun osName(): String = "Android ${Build.VERSION.RELEASE}"
 
     private fun computerName(): String = Build.MODEL.ifEmpty { "Android" }
+
+    private fun deviceDisplayName(): String {
+        val name = try {
+            Settings.Global.getString(context.contentResolver, "device_name")
+        } catch (_: Exception) {
+            null
+        }
+        return name?.takeIf { it.isNotBlank() } ?: computerName()
+    }
 
     private fun arch(): String {
         val abi = if (Build.SUPPORTED_ABIS.isNotEmpty()) Build.SUPPORTED_ABIS[0] else ""

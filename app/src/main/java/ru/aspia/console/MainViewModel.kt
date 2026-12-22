@@ -162,13 +162,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         error.value = null
     }
 
-    fun connect(computer: ResolvedComputer, router: RouterConfig?, displayName: String) {
+    fun connect(computer: ResolvedComputer, router: RouterConfig?) {
         controller?.shutdown()
         val ctrl = SessionController(
             context = getApplication(),
             computer = computer,
             router = router,
-            displayName = displayName.ifEmpty { computer.name },
             onState = { state -> session.value = state }
         )
         controller = ctrl
