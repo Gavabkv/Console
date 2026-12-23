@@ -1,4 +1,4 @@
-package ru.aspia.console.proto
+package ru.gavabkv.console.proto
 
 object SessionType {
     const val UNKNOWN = 0

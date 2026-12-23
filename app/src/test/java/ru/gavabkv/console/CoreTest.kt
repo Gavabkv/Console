@@ -1,4 +1,4 @@
-package ru.aspia.console
+package ru.gavabkv.console
 
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -12,24 +12,24 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
-import ru.aspia.console.addressbook.AddressBookParser
-import ru.aspia.console.crypto.Crypto
-import ru.aspia.console.net.AspiaChannel
-import ru.aspia.console.net.ClientAuthenticator
-import ru.aspia.console.net.DesktopSession
-import ru.aspia.console.net.RouterConfig
-import ru.aspia.console.net.RouterConnector
-import ru.aspia.console.net.Tcp
-import ru.aspia.console.proto.AddressBookData
-import ru.aspia.console.proto.AddressBookEncryption
-import ru.aspia.console.proto.AddressBookFile
-import ru.aspia.console.proto.Computer
-import ru.aspia.console.proto.ComputerGroup
-import ru.aspia.console.proto.DesktopConfig
-import ru.aspia.console.proto.SessionType
-import ru.aspia.console.video.CursorData
-import ru.aspia.console.video.DecodedFrame
-import ru.aspia.console.proto.ScreenList
+import ru.gavabkv.console.addressbook.AddressBookParser
+import ru.gavabkv.console.crypto.Crypto
+import ru.gavabkv.console.net.AspiaChannel
+import ru.gavabkv.console.net.ClientAuthenticator
+import ru.gavabkv.console.net.DesktopSession
+import ru.gavabkv.console.net.RouterConfig
+import ru.gavabkv.console.net.RouterConnector
+import ru.gavabkv.console.net.Tcp
+import ru.gavabkv.console.proto.AddressBookData
+import ru.gavabkv.console.proto.AddressBookEncryption
+import ru.gavabkv.console.proto.AddressBookFile
+import ru.gavabkv.console.proto.Computer
+import ru.gavabkv.console.proto.ComputerGroup
+import ru.gavabkv.console.proto.DesktopConfig
+import ru.gavabkv.console.proto.SessionType
+import ru.gavabkv.console.video.CursorData
+import ru.gavabkv.console.video.DecodedFrame
+import ru.gavabkv.console.proto.ScreenList
 import java.io.File
 
 class CoreTest {
@@ -83,10 +83,10 @@ class CoreTest {
                 )
             ),
             enableRouter = true,
-            router = ru.aspia.console.proto.AddressBookRouter("router.example", 8060, "ruser", "rpass"),
+            router = ru.gavabkv.console.proto.AddressBookRouter("router.example", 8060, "ruser", "rpass"),
             displayName = "Android"
         )
-        val serialized = ru.aspia.console.proto.encodeMessage { data.write(this) }
+        val serialized = ru.gavabkv.console.proto.encodeMessage { data.write(this) }
         val salt = Crypto.randomBytes(32)
         val key = Crypto.scrypt("secret".toByteArray(), salt)
         val iv = Crypto.randomBytes(12)
@@ -278,7 +278,7 @@ class CoreTest {
             val ty = frame.height - 8
             targetX.set(tx)
             targetY.set(ty)
-            session.sendMouse(ru.aspia.console.proto.MouseButton.EMPTY, tx, ty)
+            session.sendMouse(ru.gavabkv.console.proto.MouseButton.EMPTY, tx, ty)
             val (ex, ey) = withTimeout(5000) { cursorEcho.await() }
             println("Cursor echo: ($ex,$ey) target=($tx,$ty) frame=${frame.width}x${frame.height}")
             assertTrue("x echo $ex vs $tx", kotlin.math.abs(ex - tx) <= 4)
@@ -353,7 +353,7 @@ class CoreTest {
         val bytes = File(path!!).readBytes()
         val book = AddressBookParser.parse(bytes, null)
         println("Book: ${book.name}, router=${book.router}, groups=${book.root.groups.size}")
-        fun find(group: ru.aspia.console.addressbook.GroupNode, name: String, chain: List<ru.aspia.console.addressbook.GroupNode>): Pair<Computer, List<ru.aspia.console.addressbook.GroupNode>>? {
+        fun find(group: ru.gavabkv.console.addressbook.GroupNode, name: String, chain: List<ru.gavabkv.console.addressbook.GroupNode>): Pair<Computer, List<ru.gavabkv.console.addressbook.GroupNode>>? {
             val newChain = chain + group
             group.computers.firstOrNull { it.name == name }?.let { return it to newChain }
             for (child in group.groups) {

@@ -24,11 +24,11 @@ val hasReleaseSigning = releaseStoreFile?.exists() == true &&
     releaseStorePassword != null && releaseKeyAlias != null && releaseKeyPassword != null
 
 android {
-    namespace = "ru.aspia.console"
+    namespace = "ru.gavabkv.console"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "ru.aspia.console"
+        applicationId = "ru.gavabkv.console"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

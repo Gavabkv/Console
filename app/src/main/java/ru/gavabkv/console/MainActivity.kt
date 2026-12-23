@@ -1,4 +1,4 @@
-package ru.aspia.console
+package ru.gavabkv.console
 
 import android.content.Intent
 import android.graphics.Color
@@ -16,10 +16,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import ru.aspia.console.ui.AddressBookScreen
-import ru.aspia.console.ui.AspiaTheme
-import ru.aspia.console.ui.PasswordDialog
-import ru.aspia.console.ui.SessionScreen
+import ru.gavabkv.console.ui.AddressBookScreen
+import ru.gavabkv.console.ui.AspiaTheme
+import ru.gavabkv.console.ui.PasswordDialog
+import ru.gavabkv.console.ui.SessionScreen
 
 class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()

@@ -1,4 +1,4 @@
-package ru.aspia.console.net
+package ru.gavabkv.console.net
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -7,7 +7,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import ru.aspia.console.crypto.Crypto
+import ru.gavabkv.console.crypto.Crypto
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
 import java.io.EOFException

@@ -1,4 +1,4 @@
-package ru.aspia.console.crypto
+package ru.gavabkv.console.crypto
 
 import org.bouncycastle.crypto.digests.Blake2bDigest
 import org.bouncycastle.crypto.digests.Blake2sDigest

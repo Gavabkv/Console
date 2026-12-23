@@ -1,19 +1,19 @@
-package ru.aspia.console.addressbook
+package ru.gavabkv.console.addressbook
 
-import ru.aspia.console.crypto.Crypto
-import ru.aspia.console.net.RouterConfig
-import ru.aspia.console.proto.AddressBookData
-import ru.aspia.console.proto.AddressBookEncryption
-import ru.aspia.console.proto.AddressBookFile
-import ru.aspia.console.proto.Computer
-import ru.aspia.console.proto.ComputerGroup
-import ru.aspia.console.proto.ComputerGroupConfig
-import ru.aspia.console.proto.DesktopConfig
-import ru.aspia.console.proto.DesktopFlags
-import ru.aspia.console.proto.InheritConfig
-import ru.aspia.console.proto.PixelFormat
-import ru.aspia.console.proto.SessionType
-import ru.aspia.console.proto.VideoEncoding
+import ru.gavabkv.console.crypto.Crypto
+import ru.gavabkv.console.net.RouterConfig
+import ru.gavabkv.console.proto.AddressBookData
+import ru.gavabkv.console.proto.AddressBookEncryption
+import ru.gavabkv.console.proto.AddressBookFile
+import ru.gavabkv.console.proto.Computer
+import ru.gavabkv.console.proto.ComputerGroup
+import ru.gavabkv.console.proto.ComputerGroupConfig
+import ru.gavabkv.console.proto.DesktopConfig
+import ru.gavabkv.console.proto.DesktopFlags
+import ru.gavabkv.console.proto.InheritConfig
+import ru.gavabkv.console.proto.PixelFormat
+import ru.gavabkv.console.proto.SessionType
+import ru.gavabkv.console.proto.VideoEncoding
 
 class AddressBookException(message: String, val wrongPassword: Boolean = false) : Exception(message)
 

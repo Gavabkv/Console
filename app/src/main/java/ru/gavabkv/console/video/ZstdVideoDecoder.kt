@@ -1,10 +1,10 @@
-package ru.aspia.console.video
+package ru.gavabkv.console.video
 
 import com.github.luben.zstd.Zstd
-import ru.aspia.console.proto.PixelFormat
-import ru.aspia.console.proto.Rect
-import ru.aspia.console.proto.VideoErrorCode
-import ru.aspia.console.proto.VideoPacket
+import ru.gavabkv.console.proto.PixelFormat
+import ru.gavabkv.console.proto.Rect
+import ru.gavabkv.console.proto.VideoErrorCode
+import ru.gavabkv.console.proto.VideoPacket
 
 data class DecodedFrame(
     val width: Int,

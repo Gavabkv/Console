@@ -1,4 +1,4 @@
-package ru.aspia.console
+package ru.gavabkv.console
 
 import android.app.Application
 import android.content.Context
@@ -10,14 +10,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import ru.aspia.console.addressbook.AddressBook
-import ru.aspia.console.addressbook.AddressBookException
-import ru.aspia.console.addressbook.AddressBookParser
-import ru.aspia.console.addressbook.ResolvedComputer
-import ru.aspia.console.net.RouterConfig
-import ru.aspia.console.ui.DesktopView
-import ru.aspia.console.ui.SessionController
-import ru.aspia.console.ui.SessionUiState
+import ru.gavabkv.console.addressbook.AddressBook
+import ru.gavabkv.console.addressbook.AddressBookException
+import ru.gavabkv.console.addressbook.AddressBookParser
+import ru.gavabkv.console.addressbook.ResolvedComputer
+import ru.gavabkv.console.net.RouterConfig
+import ru.gavabkv.console.ui.DesktopView
+import ru.gavabkv.console.ui.SessionController
+import ru.gavabkv.console.ui.SessionUiState
 import java.io.FileNotFoundException
 
 data class PasswordPrompt(
@@ -27,7 +27,7 @@ data class PasswordPrompt(
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
-    private val prefs = application.getSharedPreferences("aspia", Context.MODE_PRIVATE)
+    private val prefs = application.getSharedPreferences("console", Context.MODE_PRIVATE)
 
     val book = MutableStateFlow<AddressBook?>(null)
     val loading = MutableStateFlow(false)

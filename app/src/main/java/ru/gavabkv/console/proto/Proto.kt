@@ -1,4 +1,4 @@
-package ru.aspia.console.proto
+package ru.gavabkv.console.proto
 
 import java.io.ByteArrayOutputStream
 

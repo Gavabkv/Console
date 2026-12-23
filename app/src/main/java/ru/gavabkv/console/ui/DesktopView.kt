@@ -1,4 +1,4 @@
-package ru.aspia.console.ui
+package ru.gavabkv.console.ui
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -17,9 +17,9 @@ import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodManager
-import ru.aspia.console.proto.MouseButton
-import ru.aspia.console.video.CursorData
-import ru.aspia.console.video.DecodedFrame
+import ru.gavabkv.console.proto.MouseButton
+import ru.gavabkv.console.video.CursorData
+import ru.gavabkv.console.video.DecodedFrame
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.min

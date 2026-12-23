@@ -1,4 +1,4 @@
-package ru.aspia.console.ui
+package ru.gavabkv.console.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -46,11 +46,11 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import ru.aspia.console.PasswordPrompt
-import ru.aspia.console.addressbook.AddressBook
-import ru.aspia.console.addressbook.AddressBookParser
-import ru.aspia.console.addressbook.GroupNode
-import ru.aspia.console.addressbook.ResolvedComputer
+import ru.gavabkv.console.PasswordPrompt
+import ru.gavabkv.console.addressbook.AddressBook
+import ru.gavabkv.console.addressbook.AddressBookParser
+import ru.gavabkv.console.addressbook.GroupNode
+import ru.gavabkv.console.addressbook.ResolvedComputer
 
 private sealed class BookRow {
     abstract val key: String

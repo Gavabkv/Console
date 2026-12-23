@@ -93,7 +93,7 @@ keyPassword=пароль_ключа
 ## Структура проекта
 
 ```
-app/src/main/java/ru/aspia/console/
+app/src/main/java/ru/gavabkv/console/
 ├── MainActivity.kt            точка входа, выбор файла, синхронизация буфера обмена
 ├── MainViewModel.kt           состояние: книга, пароль, сессия
 ├── addressbook/AddressBook.kt разбор .aab, расшифровка, наследование

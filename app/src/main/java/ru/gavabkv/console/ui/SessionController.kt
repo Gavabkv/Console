@@ -1,4 +1,4 @@
-package ru.aspia.console.ui
+package ru.gavabkv.console.ui
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -14,19 +14,19 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
-import ru.aspia.console.addressbook.ResolvedComputer
-import ru.aspia.console.net.AspiaChannel
-import ru.aspia.console.net.AuthException
-import ru.aspia.console.net.ClientAuthenticator
-import ru.aspia.console.net.DesktopSession
-import ru.aspia.console.net.RouterConfig
-import ru.aspia.console.net.RouterConnector
-import ru.aspia.console.net.Tcp
-import ru.aspia.console.proto.Rect
-import ru.aspia.console.proto.ScreenList
-import ru.aspia.console.proto.SessionType
-import ru.aspia.console.video.CursorData
-import ru.aspia.console.video.DecodedFrame
+import ru.gavabkv.console.addressbook.ResolvedComputer
+import ru.gavabkv.console.net.AspiaChannel
+import ru.gavabkv.console.net.AuthException
+import ru.gavabkv.console.net.ClientAuthenticator
+import ru.gavabkv.console.net.DesktopSession
+import ru.gavabkv.console.net.RouterConfig
+import ru.gavabkv.console.net.RouterConnector
+import ru.gavabkv.console.net.Tcp
+import ru.gavabkv.console.proto.Rect
+import ru.gavabkv.console.proto.ScreenList
+import ru.gavabkv.console.proto.SessionType
+import ru.gavabkv.console.video.CursorData
+import ru.gavabkv.console.video.DecodedFrame
 
 sealed class SessionUiState {
     abstract val computerName: String

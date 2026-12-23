@@ -1,16 +1,16 @@
-package ru.aspia.console.net
+package ru.gavabkv.console.net
 
-import ru.aspia.console.crypto.Crypto
-import ru.aspia.console.proto.ClientHello
-import ru.aspia.console.proto.Encryption
-import ru.aspia.console.proto.Identify
-import ru.aspia.console.proto.ServerHello
-import ru.aspia.console.proto.SessionChallenge
-import ru.aspia.console.proto.SessionResponse
-import ru.aspia.console.proto.SrpClientKeyExchange
-import ru.aspia.console.proto.SrpIdentify
-import ru.aspia.console.proto.SrpServerKeyExchange
-import ru.aspia.console.proto.Version
+import ru.gavabkv.console.crypto.Crypto
+import ru.gavabkv.console.proto.ClientHello
+import ru.gavabkv.console.proto.Encryption
+import ru.gavabkv.console.proto.Identify
+import ru.gavabkv.console.proto.ServerHello
+import ru.gavabkv.console.proto.SessionChallenge
+import ru.gavabkv.console.proto.SessionResponse
+import ru.gavabkv.console.proto.SrpClientKeyExchange
+import ru.gavabkv.console.proto.SrpIdentify
+import ru.gavabkv.console.proto.SrpServerKeyExchange
+import ru.gavabkv.console.proto.Version
 import java.math.BigInteger
 
 class AuthException(val kind: Kind, message: String, cause: Throwable? = null) : Exception(message, cause) {

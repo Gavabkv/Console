@@ -1,4 +1,4 @@
-package ru.aspia.console.ui
+package ru.gavabkv.console.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

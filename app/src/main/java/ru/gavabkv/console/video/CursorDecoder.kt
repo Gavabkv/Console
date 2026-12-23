@@ -1,7 +1,7 @@
-package ru.aspia.console.video
+package ru.gavabkv.console.video
 
 import com.github.luben.zstd.Zstd
-import ru.aspia.console.proto.CursorShape
+import ru.gavabkv.console.proto.CursorShape
 
 data class CursorData(
     val width: Int,

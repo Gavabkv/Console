@@ -1,4 +1,4 @@
-package ru.aspia.console.ui
+package ru.gavabkv.console.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme

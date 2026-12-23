@@ -1,4 +1,4 @@
-package ru.aspia.console.net
+package ru.gavabkv.console.net
 
 import com.github.luben.zstd.Zstd
 import com.github.luben.zstd.ZstdInputStream
@@ -8,23 +8,23 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import ru.aspia.console.proto.ClientToHost
-import ru.aspia.console.proto.ClipboardEvent
-import ru.aspia.console.proto.DesktopConfig
-import ru.aspia.console.proto.DesktopExtension
-import ru.aspia.console.proto.HostToClient
-import ru.aspia.console.proto.KeyEvent
-import ru.aspia.console.proto.KeyFlags
-import ru.aspia.console.proto.MouseEvent
-import ru.aspia.console.proto.ScreenList
-import ru.aspia.console.proto.ScreenType
-import ru.aspia.console.proto.TextEvent
-import ru.aspia.console.proto.VideoEncoding
-import ru.aspia.console.proto.VideoErrorCode
-import ru.aspia.console.video.CursorData
-import ru.aspia.console.video.CursorDecoder
-import ru.aspia.console.video.DecodedFrame
-import ru.aspia.console.video.ZstdVideoDecoder
+import ru.gavabkv.console.proto.ClientToHost
+import ru.gavabkv.console.proto.ClipboardEvent
+import ru.gavabkv.console.proto.DesktopConfig
+import ru.gavabkv.console.proto.DesktopExtension
+import ru.gavabkv.console.proto.HostToClient
+import ru.gavabkv.console.proto.KeyEvent
+import ru.gavabkv.console.proto.KeyFlags
+import ru.gavabkv.console.proto.MouseEvent
+import ru.gavabkv.console.proto.ScreenList
+import ru.gavabkv.console.proto.ScreenType
+import ru.gavabkv.console.proto.TextEvent
+import ru.gavabkv.console.proto.VideoEncoding
+import ru.gavabkv.console.proto.VideoErrorCode
+import ru.gavabkv.console.video.CursorData
+import ru.gavabkv.console.video.CursorDecoder
+import ru.gavabkv.console.video.DecodedFrame
+import ru.gavabkv.console.video.ZstdVideoDecoder
 import java.io.ByteArrayInputStream
 
 class DesktopSession(
@@ -95,7 +95,7 @@ class DesktopSession(
         listener.onSessionReady()
     }
 
-    private fun handleVideo(packet: ru.aspia.console.proto.VideoPacket) {
+    private fun handleVideo(packet: ru.gavabkv.console.proto.VideoPacket) {
         if (packet.errorCode != VideoErrorCode.OK) {
             listener.onVideoError(packet.errorCode)
             return
