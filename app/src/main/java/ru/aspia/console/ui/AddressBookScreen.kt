@@ -127,7 +127,7 @@ fun AddressBookScreen(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text("Консоль Aspia", fontWeight = FontWeight.SemiBold) },
+                title = { Text("Консоль", fontWeight = FontWeight.SemiBold) },
                 actions = {
                     TextButton(onClick = onOpenFile) {
                         Text(if (book == null) "Открыть" else "Сменить книгу")
@@ -155,7 +155,7 @@ fun AddressBookScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        "Откройте адресную книгу Aspia",
+                        "Откройте адресную книгу",
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground
                     )

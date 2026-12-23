@@ -351,7 +351,7 @@ class SessionController(
         lastClipboardText = text
         injectingClipboard = true
         try {
-            cm.setPrimaryClip(ClipData.newPlainText("Aspia", text))
+            cm.setPrimaryClip(ClipData.newPlainText("Консоль", text))
         } catch (_: Exception) {
         }
         mainHandler.postDelayed({ injectingClipboard = false }, 300)
